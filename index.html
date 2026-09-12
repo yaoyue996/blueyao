@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>耀月蓝莓の小站</title>
+        <style>
+            body {
+                background: #f7f7f7;
+                padding: 16px;
+                font-family: sans-serif;
+            }
+
+            .card {
+                background: white;
+                padding: 16px;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px #0001;
+            }
+
+            button {
+                background: #4d4dff;
+                color: white;
+                padding: 10px 16px;
+                border: 0;
+                border-radius: 8px;
+            }
+
+            button:hover {
+                transform: translateY(-2px);
+            }
+
+            /* 卡片容器 */
+            .link_box {
+                display: flex;
+                flex-direction: column;  /* 手机竖排 */
+                gap: 16px;
+                margin-top: 16px;
+            }
+
+            /* 单个卡片 */
+            .link_btn {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                background: #222;
+                color: white;
+                border-radius: 12px;
+                padding: 16px;
+                box-shadow: 0 2px 8px #0001;
+            }
+
+            .link_btn a {
+                display: inline-block;
+                background: #4d4dff;
+                color: white;
+                padding: 10px 16px;
+                border-radius: 8px;
+                text-decoration: none;
+                margin-top: 8px;
+            }
+
+            /* 电脑端：横排、等宽 */
+            @media (min-width: 600px) {
+                .link_box {
+                    flex-direction: row;
+                }
+                .link_btn {
+                    flex: 1;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <h1>欢迎来到<strong>耀月蓝莓</strong>の小站</h1>
+
+        <div class="card">
+            <p id="msg">学习前端ing，点击下方按钮</p>
+            <button id="btn">CLICK ME</button>
+        </div>
+
+        <hr />
+
+        <div class="link_box">
+            <div class="link_btn">
+                <p>个人博客，点击跳转🌈</p>
+                <a href="blog.html" target="_blank">BLOG BUTTON</a>
+            </div>
+            <div class="link_btn">
+                <p>GITHUB</p>
+                <a href="https://github.com/yaoyue996" target="_blank">GITHUB</a>
+            </div>
+        </div>
+        <script>
+            const btn = document.getElementById('btn');
+            const msg = document.getElementById('msg');
+            let count = 0;
+
+            btn.addEventListener('click', function () {
+                count = count + 1;
+                msg.textContent = 'WOW，你点了' + count + '下！太棒了！mua😘';
+            });
+        </script>
+    </body>
+</html>
