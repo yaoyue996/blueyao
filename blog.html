@@ -1,45 +1,102 @@
-<!DOCTYPE html>
-<html lang="zh-cn">
-    <head>
-        <meta charset="utf-8">
-        <title>耀月の博客</title>
-        <style>
-            body {
-                background: hwb(0 16% 84%);
-                color: white;
-                font-family: Verdana, Geneva, Tahoma, sans-serif;
-            }
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>耀月蓝莓</title>
+<meta name="claude:search" content="一个中文博客网页骨架，带顶部导航栏、文章列表、搜索、分类、归档、文章页、个人主页和友情链接页，内容为占位符。淡青色版面，支持手机和深色模式。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9efec;--card:#f7faf8;--ink:#17302f;--mute:#53696a;--line:#c5d3cf;--accent:#1f5fa8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#132322;--card:#1a2e2d;--ink:#dfe9e5;--mute:#95aaa7;--line:#2f4745;--accent:#83b7f0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#132322;--card:#1a2e2d;--ink:#dfe9e5;--mute:#95aaa7;--line:#2f4745;--accent:#83b7f0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible,a[aria-current]{color:var(--accent)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+.in{max-width:960px;margin:auto;padding:12px 20px}
+nav.in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
+.links{display:flex;gap:22px}
+.layout{display:grid;grid-template-columns:1fr 240px;gap:40px;padding-top:36px;padding-bottom:48px}
+main{min-width:0}
+h1{font-size:28px;line-height:1.4;margin:0 0 8px}
+h2{font-size:21px;margin:0}
+.mute{color:var(--mute)}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--accent);color:var(--bg);display:grid;place-items:center;font-size:32px;margin-bottom:12px;position:relative;overflow:hidden}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags>*{border:1px solid var(--line);padding:2px 12px}
+.item{border-bottom:1px solid var(--line);padding:20px 0}
+.item p{margin:4px 0}
+input{width:100%;font:inherit;padding:8px 10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+aside h3{font-size:16px;margin:24px 0 4px}
+aside a{display:block}
+footer{border-top:1px solid var(--line);text-align:center}
+@media(max-width:700px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <nav class="in">
+    <a href="#home"><strong>耀月蓝莓</strong></a>
+    <div class="links">
+      <a href="#home">首页</a>
+      <a href="#archive">归档</a>
+      <a href="#me">个人主页</a>
+      <a href="#friends">友情链接</a>
+    </div>
+  </nav>
+</header>
+<div class="in layout">
+  <main id="main"></main>
+  <aside>
+    <input id="search" type="search" placeholder="搜索文章" aria-label="搜索文章">
+    <h3>分类</h3>
+    <div id="cats"></div>
+  </aside>
+</div>
 
-            p {
-                margin: 0;
-            }
-
-            .dot {
-                font-size: 50px;      /* 放大 */
-                font-weight: bold;    /* 加粗 */
-                vertical-align: middle;
-            }
-        </style>
-    </head>
-    <body>
-        <h1>耀月の博客</h1>
-        <hr />
-        <h2><span class="dot">· </span>自我介绍</h2>
-        <p>你好，我是耀月蓝莓，一个还不成熟的前端开发者</p>
-        <p>目前住在<strong> 河南省驻马店市驿城区 </strong>，是一个初三学生</p>
-        <p>我喜欢写一些网页，把它们放到我的服务器上，而且，我还做了一个Minecraft公益服务器</p>
-        <h3>Skill></h3>
-        <ul>
-            <li>前端开发</li>
-            <li>MinecraftJava服务器运维</li>
-            <li>Minecraft服务端插件制作</li>
-            <li>Linux服务器运维</li>
-            <li>VibeCoding</li>
-            <li>情感调解</li>
-            <li>情感军师</li>
-        </ul>
-        <p>大家也可以来找我玩哦😘我的QQ:<a href="https://qm.qq.com/q/1jU5DAlxdM">1512522044</a></p>
-        <p>追乡者联合体服务器交流群:<a href="https://qm.qq.com/q/gVBTEFUHt0">961634573</a></p>
-        <hr />
-    </body>
+<script>
+/* ===== 在这里写你的内容 ===== */
+const site = { slogan: "Nobody cares" };
+const me = {
+  
+  avatar:"https://mms0.baidu.com/it/u=3025478056,207535445&fm=253&app=138&f=JPEG?w=500&h=500", // 头像图片：文件名或图片网址，留空则显示名字首字
+  name:"耀月蓝莓", motto:"这个人很懒，没有签名", intro:"一只兽",
+  skills:["前端","Python","Vibe"],
+  timeline:[["2026","none"]],
+  contacts:[["邮箱","yaoyue996@outlook.com"],["GitHub","https://github.com/yaoyue996"]]
+};
+// 友情链接：复制一行即可新增
+const friends = [
+  { name:"GVSDS", url:"https://www.gvsds.com", desc:"GVSDS工作室" }
+];
+const posts = [
+  // id 用英文且不能重复；复制一行即可新增文章，新文章放在最上面
+  //{ id:"post-1", title:"文章标题一", date:"2026-01-03", cat:"分类一", summary:"文章摘要", content:"<p>正文内容</p>" }
+];
+/* ===== 以下是页面逻辑 ===== */
+const main = document.getElementById("main"), search = document.getElementById("search");
+const cats = [...new Set(posts.map(p => p.cat))];
+document.getElementById("cats").innerHTML = '<a href="#home">全部</a>' + cats.map((c,i) => `<a href="#cat-${i}">${c}</a>`).join("");
+const list = (arr) => arr.map(p => `<article class="item"><h2><a href="#${p.id}">${p.title}</a></h2><p class="mute">${p.date}，${p.cat}</p><p>${p.summary}</p></article>`).join("") || '<p class="mute">没有找到文章。</p>';
+function render(){
+  const h = location.hash.slice(1) || "home", q = search.value.trim().toLowerCase();
+  const p = posts.find(x => x.id === h);
+  if (q) main.innerHTML = "<h1>搜索结果</h1>" + list(posts.filter(x => (x.title + x.summary + x.content).toLowerCase().includes(q)));
+  else if (p) main.innerHTML = `<article><h1>${p.title}</h1><p class="mute">${p.date}，${p.cat}</p>${p.content}<p><a href="#home">返回首页</a></p></article>`;
+  else if (h === "me") main.innerHTML = `<div class="avatar">${me.name.slice(0,1)}${me.avatar ? `<img src="${me.avatar}" alt="头像" onerror="this.remove()">` : ""}</div><h1>${me.name}</h1><p class="mute">${me.motto}</p><p>${me.intro}</p><h2>技能</h2><p class="tags">${me.skills.map(s=>`<span>${s}</span>`).join("")}</p><h2>经历</h2>${me.timeline.map(([y,t])=>`<p><span class="mute">${y}</span>　${t}</p>`).join("")}<h2>联系我</h2><p class="tags">${me.contacts.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")}</p>`;
+  else if (h === "friends") main.innerHTML = "<h1>友情链接</h1>" + friends.map(f=>`<article class="item"><h2><a href="${f.url}" target="_blank" rel="noopener">${f.name}</a></h2><p class="mute">${f.desc}</p></article>`).join("");
+  else if (h === "archive") main.innerHTML = "<h1>归档</h1>" + posts.map(x => `<p><span class="mute">${x.date}</span>　<a href="#${x.id}">${x.title}</a></p>`).join("");
+  else if (h.startsWith("cat-")) main.innerHTML = `<h1>${cats[h.slice(4)] || "分类"}</h1>` + list(posts.filter(x => x.cat === cats[h.slice(4)]));
+  else main.innerHTML = `<h1>${site.slogan}</h1>` + list(posts);
+  document.querySelectorAll(".links a").forEach(a => a.getAttribute("href") === "#" + h ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+}
+search.oninput = render;
+addEventListener("hashchange", () => { search.value = ""; render(); scrollTo(0,0); });
+render();
+</script>
+</body>
 </html>
